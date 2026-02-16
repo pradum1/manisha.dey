@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>💘 no overlap · valentine responsive</title>
+    <style>
+        /* ---------- reset & base ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffd0d8 0%, #fbaac2 60%, #ff8daa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(8px, 3vw, 25px);
+            position: relative;
+            overflow-x: hidden;
+            touch-action: pan-y pinch-zoom;
+        }
+
+        /* ---------- floating balloons ---------- */
+        .balloon-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -15vh;
+            width: clamp(35px, 12vmin, 95px);
+            height: clamp(45px, 15vmin, 115px);
+            background: radial-gradient(circle at 30% 25%, #fff5f5, #ff87a8);
+            border-radius: 50% 50% 40% 40%;
+            box-shadow: inset -3px -5px 10px rgba(0,0,0,0.05), 0 10px 15px #d6456e;
+            border: 1px solid #ffd0dc;
+            animation: floatUp 18s linear infinite;
+            opacity: 0.8;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -4vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2.5px;
+            height: 5vmin;
+            background: #b55d79;
+            border-left: 1px dashed #a14462;
+        }
+
+        .balloon::before {
+            content: '❤️';
+            position: absolute;
+            font-size: clamp(12px, 3.5vmin, 28px);
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -15%);
+            opacity: 0.7;
+            filter: drop-shadow(0 2px 3px #f73c6b);
+        }
+
+        .balloon:nth-child(1) { left: 2%; background: #ffb3c6; animation-delay: 0s; width: 45px; height: 58px; }
+        .balloon:nth-child(2) { left: 15%; background: #ffe2ab; animation-delay: 3.2s; width: 65px; height: 80px; }
+        .balloon:nth-child(3) { left: 30%; background: #dbb9ff; animation-delay: 1.5s; width: 55px; height: 70px; }
+        .balloon:nth-child(4) { left: 48%; background: #b3deff; animation-delay: 5.8s; width: 80px; height: 98px; }
+        .balloon:nth-child(5) { left: 70%; background: #fec5d2; animation-delay: 2.2s; width: 60px; height: 75px; }
+        .balloon:nth-child(6) { left: 85%; background: #ffe0b0; animation-delay: 7s; width: 70px; height: 88px; }
+        .balloon:nth-child(7) { left: 92%; background: #f6c3f3; animation-delay: 4s; width: 50px; height: 62px; }
+        .balloon:nth-child(8) { left: 40%; background: #ffb0c3; animation-delay: 10s; width: 90px; height: 110px; }
+        .balloon:nth-child(9) { left: 62%; background: #ffc8b2; animation-delay: 12s; width: 58px; height: 72px; }
+        .balloon:nth-child(10) { left: 78%; background: #fad6ff; animation-delay: 6.3s; width: 77px; height: 95px; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; bottom: -15vh; }
+            100% { transform: translateY(-130vh) rotate(7deg); opacity: 0.15; bottom: 120vh; }
+        }
+
+        /* ---------- main card – fluid ---------- */
+        .valentine-card {
+            background: rgba(255, 245, 250, 0.8);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: max(40px, 8vw) max(40px, 8vw) max(30px, 6vw) max(30px, 6vw);
+            box-shadow: 0 25px 40px #c6537b, 0 0 0 5px #ffd2df inset, 0 0 0 10px #ffeef4 inset;
+            padding: clamp(1.8rem, 6vw, 3.5rem) clamp(1.2rem, 4vw, 3rem);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            border: 4px solid #ffa7bc;
+            z-index: 20;
+            position: relative;
+            margin: 8px 0;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 13vw, 5.5rem);
+            color: #aa3553;
+            text-shadow: 4px 4px 0 #ffd9e2, 6px 6px 0 #feb6cb;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem 0.5rem;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+
+        h1 span {
+            font-size: 1.2em;
+            filter: drop-shadow(0 5px 5px #ff7ca9);
+        }
+
+        .question {
+            font-size: clamp(1.7rem, 7vw, 2.8rem);
+            background: #fff0f5dd;
+            padding: 0.8rem 1.8rem;
+            border-radius: 100px;
+            color: #8f2b48;
+            font-weight: 700;
+            border: 4px dashed #ff9bb0;
+            width: fit-content;
+            margin: 1rem auto 1.5rem;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 8px 0 #ffb8cb;
+            line-height: 1.3;
+        }
+
+        /* ---------- button container (relative + no overlap) ---------- */
+        .button-pair {
+            position: relative;
+            min-height: clamp(120px, 25vw, 170px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0 1.5rem;
+            width: 100%;
+            touch-action: none;
+        }
+
+        /* YES button – normal flow */
+        #yesBtn {
+            font-size: clamp(2rem, 8vw, 3.2rem);
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 80px;
+            background: #ffecbb;
+            box-shadow: 0 12px 0 #b34263, 0 15px 25px #ff7ca5;
+            color: #922a48;
+            cursor: pointer;
+            transition: all 0.12s;
+            border: 4px solid white;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(-4px);
+            z-index: 15;
+            min-width: 180px;
+            justify-content: center;
+            margin-right: 30px;
+            pointer-events: auto;
+            flex-shrink: 0;
+            line-height: 1.2;
+        }
+
+        #yesBtn:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 0 #b34263, 0 12px 20px #ff6d9c;
+        }
+
+        /* NO button absolute — moves, never overlaps YES */
+        #noBtn {
+            position: absolute;
+            font-size: clamp(2rem, 8vw, 3.2rem);
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 80px;
+            background: #fbc7d6;
+            box-shadow: 0 12px 0 #9f3b58, 0 15px 25px #ff70a0;
+            color: #631d36;
+            cursor: pointer;
+            border: 4px solid #ffddee;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: left 0.18s ease-out, top 0.18s ease-out;
+            z-index: 30;
+            min-width: 180px;
+            justify-content: center;
+            left: 55%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+            pointer-events: auto;
+            white-space: nowrap;
+            touch-action: none;
+            line-height: 1.2;
+        }
+
+        /* responsive button sizes */
+        @media (max-width: 700px) {
+            #yesBtn, #noBtn {
+                min-width: 150px;
+                padding: 0.7rem 1.5rem;
+                font-size: 2.2rem;
+            }
+            #yesBtn {
+                margin-right: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .button-pair {
+                min-height: 150px;
+            }
+            #yesBtn, #noBtn {
+                min-width: 130px;
+                padding: 0.6rem 1rem;
+                font-size: 1.9rem;
+            }
+            #yesBtn {
+                margin-right: 10px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            #yesBtn, #noBtn {
+                min-width: 115px;
+                font-size: 1.6rem;
+                padding: 0.5rem 0.8rem;
+            }
+            .button-pair {
+                min-height: 130px;
+            }
+        }
+
+        /* hidden message */
+        .hidden-message {
+            display: none;
+            margin-top: 2.2rem;
+            background: #ffdfe9ec;
+            backdrop-filter: blur(5px);
+            padding: 2rem 1.2rem;
+            border-radius: 80px 20px 80px 20px;
+            font-size: clamp(2rem, 8vw, 3.2rem);
+            color: #c22a55;
+            border: 6px dotted #ff9cb8;
+            font-weight: 700;
+            box-shadow: 0 20px 30px #e06b90;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        .hidden-message.show {
+            display: block;
+            animation: pop 0.5s;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .sub {
+            font-size: clamp(1.2rem, 4.5vw, 1.9rem);
+            background: #fff2f7d0;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            color: #ad3b5b;
+            width: fit-content;
+            margin: 25px auto 10px;
+            border: 3px solid #ffb8cf;
+            backdrop-filter: blur(2px);
+            font-weight: 600;
+        }
+
+        footer {
+            color: #b94c6a;
+            margin-top: 25px;
+            font-size: clamp(1rem, 3.5vw, 1.5rem);
+            font-weight: 500;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .floating-hearts span {
+            position: absolute;
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            opacity: 0.4;
+            animation: heartFloat 8s infinite;
+            color: #ff3b6f;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(0) rotate(0); opacity: 0.5; }
+            100% { transform: translateY(-120px) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- balloon background -->
+    <div class="balloon-bg">
+        <div class="balloon"></div><div class="balloon"></div><div class="balloon"></div><div class="balloon"></div>
+        <div class="balloon"></div><div class="balloon"></div><div class="balloon"></div><div class="balloon"></div>
+        <div class="balloon"></div><div class="balloon"></div>
+    </div>
+
+    <!-- floating hearts -->
+    <div class="floating-hearts">
+        <span style="top: 8%; left: 7%;">❤️</span><span style="top: 12%; left: 85%;">💖</span>
+        <span style="top: 55%; left: 15%;">💘</span><span style="top: 70%; left: 88%;">💝</span>
+        <span style="top: 30%; left: 72%;">💗</span><span style="top: 45%; left: 30%;">💓</span>
+        <span style="top: 80%; left: 45%;">💕</span>
+    </div>
+
+    <!-- main card -->
+    <div class="valentine-card">
+        <h1>
+            <span>💗</span> Manisha <span>💗</span>
+        </h1>
+        <div class="question">
+            Will you be my Valentine? 🥺
+        </div>
+
+        <!-- button container -->
+        <div class="button-pair" id="buttonPair">
+            <!-- YES button static -->
+            <button class="btn" id="yesBtn">YES 💝</button>
+            <!-- NO button absolute — never overlaps YES -->
+            <button class="btn" id="noBtn">NO 😤</button>
+        </div>
+
+        <!-- hidden message -->
+        <div id="secretMessage" class="hidden-message">
+            💞 Yay! You're my Valentine!!!<br>
+             Sorry ! 💞<br>
+            <span style="font-size: 0.9em;">🌹❤️🌹</span>
+        </div>
+
+        <div class="sub">
+            😅 The "NO" is shy — it runs!
+        </div>
+        <footer>tap YES if you love me 💋</footer>
+    </div>
+
+    <script>
+        (function() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const container = document.getElementById('buttonPair');
+            const messageDiv = document.getElementById('secretMessage');
+
+            // Ensure absolute positioning
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = '55%';
+            noBtn.style.top = '50%';
+            noBtn.style.transform = 'translate(-50%, -50%)';
+
+            // Helper to check if two rectangles overlap
+            function rectsOverlap(rect1, rect2) {
+                return !(rect2.left > rect1.right || 
+                         rect2.right < rect1.left || 
+                         rect2.top > rect1.bottom ||
+                         rect2.bottom < rect1.top);
+            }
+
+            // Main move function – guarantees NO overlap with YES
+            function moveNoButton() {
+                if (!container || !noBtn || !yesBtn) return;
+
+                const containerRect = container.getBoundingClientRect();
+                const noBtnWidth = noBtn.offsetWidth;
+                const noBtnHeight = noBtn.offsetHeight;
+                const yesBtnRect = yesBtn.getBoundingClientRect();
+
+                // Convert yesBtn coordinates to be relative to container
+                const yesRelativeLeft = yesBtnRect.left - containerRect.left;
+                const yesRelativeTop = yesBtnRect.top - containerRect.top;
+                const yesRight = yesRelativeLeft + yesBtnRect.width;
+                const yesBottom = yesRelativeTop + yesBtnRect.height;
+
+                // Max positions for noBtn (stay inside container)
+                const maxLeft = containerRect.width - noBtnWidth;
+                const maxTop = containerRect.height - noBtnHeight;
+
+                // If container too small, fallback to a corner (but still avoid overlap if possible)
+                if (maxLeft < 5 || maxTop < 5) {
+                    noBtn.style.left = '10px';
+                    noBtn.style.top = '10px';
+                    noBtn.style.transform = 'none';
+                    return;
+                }
+
+                // Try up to 200 times to find a non-overlapping position
+                const MAX_ATTEMPTS = 200;
+                let attempt = 0;
+                let found = false;
+                let newLeft, newTop;
+
+                while (attempt < MAX_ATTEMPTS && !found) {
+                    newLeft = Math.random() * maxLeft;
+                    newTop = Math.random() * maxTop;
+
+                    // Build rectangle for proposed noBtn position
+                    const noRect = {
+                        left: newLeft,
+                        right: newLeft + noBtnWidth,
+                        top: newTop,
+                        bottom: newTop + noBtnHeight
+                    };
+
+                    const yesRectRel = {
+                        left: yesRelativeLeft,
+                        right: yesRight,
+                        top: yesRelativeTop,
+                        bottom: yesBottom
+                    };
+
+                    if (!rectsOverlap(noRect, yesRectRel)) {
+                        found = true;
+                        break;
+                    }
+                    attempt++;
+                }
+
+                // If we didn't find a free spot after many attempts, just use the last random attempt (still better than overlapping)
+                // But we also add a small nudge: if it still overlaps, shift by a fixed amount
+                if (!found) {
+                    // fallback: try to move to opposite side of yes button
+                    // simple: if random point overlaps, push it to the right/bottom if possible
+                    if (newLeft === undefined) {
+                        newLeft = 10;
+                        newTop = 10;
+                    } else {
+                        // try to nudge away from yes button (quick fix)
+                        if (newLeft < yesRight && newLeft + noBtnWidth > yesRelativeLeft) {
+                            // horizontal overlap -> push right if space, else left
+                            if (yesRight + noBtnWidth < containerRect.width) {
+                                newLeft = yesRight + 5;
+                            } else {
+                                newLeft = Math.max(0, yesRelativeLeft - noBtnWidth - 5);
+                            }
+                        }
+                        if (newTop < yesBottom && newTop + noBtnHeight > yesRelativeTop) {
+                            // vertical overlap -> push down if space, else up
+                            if (yesBottom + noBtnHeight < containerRect.height) {
+                                newTop = yesBottom + 5;
+                            } else {
+                                newTop = Math.max(0, yesRelativeTop - noBtnHeight - 5);
+                            }
+                        }
+                    }
+                }
+
+                // Apply final position
+                noBtn.style.left = newLeft + 'px';
+                noBtn.style.top = newTop + 'px';
+                noBtn.style.transform = 'none';
+            }
+
+            // ----- event listeners -----
+            noBtn.addEventListener('mouseenter', moveNoButton);
+            noBtn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            }, { passive: false });
+            noBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                moveNoButton();
+            });
+
+            // reposition on resize / orientation change
+            window.addEventListener('resize', () => { requestAnimationFrame(moveNoButton); });
+            window.addEventListener('load', () => { setTimeout(moveNoButton, 100); });
+
+            // observer for container size changes
+            const resizeObserver = new ResizeObserver(() => { requestAnimationFrame(moveNoButton); });
+            resizeObserver.observe(container);
+
+            // initial move
+            setTimeout(moveNoButton, 120);
+
+            // YES button reveals message
+            function showLoveMessage(e) {
+                e.preventDefault();
+                messageDiv.classList.add('show');
+                moveNoButton(); // also move NO for fun
+            }
+            yesBtn.addEventListener('click', showLoveMessage);
+            yesBtn.addEventListener('touchstart', showLoveMessage, { passive: false });
+
+            noBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+        })();
+    </script>
+</body>
+</html>
